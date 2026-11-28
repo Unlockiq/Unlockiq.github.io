@@ -1,0 +1,109 @@
+{
+ "_help": "Printed-book orders (REAL + AMO books). price = rupees incl. GST & free shipping. variants = one price per class. offer: per-book discount inside the window (set \"offer\": false on a product to exclude it). pair_discount: off when every book of a pair_group is ordered.",
+ "opens_from": "2026-10-11T00:00:00+05:30",
+ "opens_label": "11 October 2026",
+ "offer": {
+  "name": "New Launch & Navaratri offer",
+  "start": "2026-10-11T00:00:00+05:30",
+  "end": "2026-10-20T23:59:59+05:30",
+  "off_per_book": 50
+ },
+ "pair_discount": 100,
+ "ship_note": "Free shipping across India. Dispatched within 3–4 days.",
+ "products": {
+  "real": {
+   "title": "REAL Olympiad book",
+   "variant_label": "Class",
+   "blurb": "Class-wise reasoning book: concepts, worked examples and practice for every REAL syllabus topic.",
+   "variants": {
+    "1": 260,
+    "2": 260,
+    "3": 260,
+    "4": 260,
+    "5": 335,
+    "6": 335,
+    "7": 370,
+    "8": 370,
+    "9": 370,
+    "10": 395,
+    "11": 395
+   }
+  },
+  "amo": {
+   "title": "AMO Workbook",
+   "variant_label": "Class",
+   "blurb": "Class-wise AMO workbook: topic notes, solved examples and olympiad-level practice.",
+   "offer": false,
+   "variants": {
+    "1": 260,
+    "2": 260,
+    "3": 260,
+    "4": 260,
+    "5": 260,
+    "6": 260,
+    "7": 260,
+    "8": 260,
+    "9": 260,
+    "10": 260,
+    "11": 260
+   }
+  }
+ },
+ "stock": {
+  "_help": "opening = copies printed per book. Available = opening - copies in paid orders. Rows at or below low_at show in red. fixes = one-time order corrections, each applied once.",
+  "opening": {
+   "real:1": 5,
+   "real:2": 5,
+   "real:3": 5,
+   "real:4": 5,
+   "real:5": 5,
+   "real:6": 5,
+   "real:7": 5,
+   "real:8": 5,
+   "real:9": 5,
+   "real:10": 5,
+   "real:11": 5,
+   "amo:1": 5,
+   "amo:2": 5,
+   "amo:3": 5,
+   "amo:4": 5,
+   "amo:5": 5,
+   "amo:6": 5,
+   "amo:7": 5,
+   "amo:8": 5,
+   "amo:9": 5,
+   "amo:10": 5,
+   "amo:11": 5
+  },
+  "low_at": 2,
+  "fixes": [
+   {
+    "id": "fix-2026-10-30-dipashri",
+    "parent_contains": "dipashri",
+    "from": "real:1",
+    "to": "real:7",
+    "which": "first",
+    "note": "Customer's first order: REAL Class 1 replaced by REAL Class 7"
+   }
+  ]
+ },
+ "class_pair": {
+  "_help": "Same-class REAL + AMO books ordered together get this discount (per class).",
+  "groups": [
+   "real",
+   "amo"
+  ],
+  "discount": 50
+ },
+ "shiprocket": {
+  "_help": "pickup_location must match the pickup address NAME in Shiprocket (Settings > Pickup Addresses). Weight/size are for the packed parcel.",
+  "pickup_location": "",
+  "weight_per_book_kg": 0.4,
+  "packing_kg": 0.1,
+  "length_cm": 30,
+  "breadth_cm": 22,
+  "base_height_cm": 1,
+  "height_per_book_cm": 2,
+  "hsn": "4901"
+ }
+}
