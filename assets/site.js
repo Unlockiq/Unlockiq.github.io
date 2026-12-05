@@ -71,3 +71,36 @@
   box.addEventListener('focus',run); document.addEventListener('click',function(e){ if(!e.target.closest('.search')) res.style.display='none'; });
   box.addEventListener('keydown',function(e){ if(e.key==='Escape'){res.style.display='none';box.blur();} });
 })();
+
+/* Registration countdown: normal fee until 31 Mar 2027 23:59:59 IST, then ₹50 late fee (registrations stay open). */
+(function(){
+  if(document.querySelector('.regcd')||/^\/registered\//.test(location.pathname)) return;
+  var hdr=document.querySelector('header.header'); if(!hdr) return;
+  var END=Date.parse("2027-03-31T23:59:59+05:30"), REG="https://www.aryabhattamathsolympiad.com/student-registration";
+  var css=".regcd{background:linear-gradient(100deg,#1E1B4B,#4C1188 55%,#7A1FA2);color:#fff;font-family:inherit}"+
+  ".regcd .wrap{display:flex;align-items:center;justify-content:center;gap:22px;padding:14px 16px;flex-wrap:wrap}"+
+  ".regcd .rc-t{font-weight:800;font-size:1.22rem;line-height:1.2;text-align:center}.regcd .rc-t small{display:block;font-weight:500;font-size:.86rem;opacity:.9;margin-top:2px}"+
+  ".regcd .rc-c{display:flex;gap:8px}.regcd .rc-c div{background:#FFC233;color:#1E1B4B;border-radius:10px;min-width:62px;padding:5px 6px;text-align:center;font-weight:800;font-size:1.75rem;line-height:1}"+
+  ".regcd .rc-c small{display:block;font-size:.62rem;font-weight:700;letter-spacing:.08em;margin-top:3px}"+
+  ".regcd a.rc-b{background:#FF6B35;color:#fff;font-weight:800;padding:12px 24px;border-radius:999px;text-decoration:none;font-size:1.05rem;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.25)}"+
+  ".regcd.late{background:linear-gradient(100deg,#7F1D1D,#B91C1C)}.regcd.late .rc-t{font-size:1.3rem}"+
+  "@media(max-width:700px){.regcd .wrap{gap:10px;padding:10px 12px}.regcd .rc-t{font-size:1rem;width:100%}.regcd .rc-c div{min-width:50px;font-size:1.35rem}.regcd a.rc-b{padding:10px 16px;font-size:.95rem}}";
+  var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
+  var el=document.createElement('div'); el.className='regcd'; el.setAttribute('role','region'); el.setAttribute('aria-label','Registration deadline');
+  hdr.parentNode.insertBefore(el, hdr.nextSibling);
+  function p(n){return (n<10?'0':'')+n}
+  function tick(){
+    var d=END-Date.now();
+    if(d<=0){
+      el.className='regcd late';
+      el.innerHTML='<div class="wrap"><div class="rc-t">Late registration is open<small>Register now with a ₹50 late fee — AMO · REAL · RMQ 2026-27</small></div><a class="rc-b" href="'+REG+'" rel="noopener">Register now →</a></div>';
+      return false;
+    }
+    var s=Math.floor(d/1000), D=Math.floor(s/86400), H=Math.floor(s%86400/3600), M=Math.floor(s%3600/60), S=s%60;
+    el.innerHTML='<div class="wrap"><div class="rc-t">Register before 31 March 2027<small>₹50 late fee after the deadline · AMO · REAL · RMQ 2026-27</small></div>'+
+      '<div class="rc-c" aria-live="off"><div>'+D+'<small>DAYS</small></div><div>'+p(H)+'<small>HRS</small></div><div>'+p(M)+'<small>MIN</small></div><div>'+p(S)+'<small>SEC</small></div></div>'+
+      '<a class="rc-b" href="'+REG+'" rel="noopener">Register now →</a></div>';
+    return true;
+  }
+  if(tick()){ var iv=setInterval(function(){ if(!tick()) clearInterval(iv); },1000); }
+})();
