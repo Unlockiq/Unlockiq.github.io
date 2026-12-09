@@ -104,3 +104,25 @@
   }
   if(tick()){ var iv=setInterval(function(){ if(!tick()) clearInterval(iv); },1000); }
 })();
+
+
+/* Parent reviews (approved in the store admin) — shown only when at least one review is approved. */
+(function(){
+  var box=document.getElementById('parent-reviews'); if(!box||!window.fetch) return;
+  fetch('https://papers.unlockiqinstitute.com/reviews.json?limit=9').then(function(r){return r.ok?r.json():null}).then(function(j){
+    if(!j||!j.reviews||!j.reviews.length) return;
+    var st=document.createElement('style'); st.textContent=".pr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:14px;align-items:start}"+
+      ".pr{background:#fff;border:1px solid #E7E2F0;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px}.pr img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}"+
+      ".pr .s{color:#F5A400;font-size:1.15rem;letter-spacing:2px}.pr .s i{color:#DDD;font-style:normal}.pr p{margin:0;line-height:1.55}.pr .w{font-size:.88rem;color:#4B525C}"+
+      ".pr .v{display:inline-block;background:#E6F4F1;color:#0F766E;border-radius:99px;padding:1px 9px;font-size:.75rem;font-weight:700;margin-left:6px}";
+    document.head.appendChild(st);
+    function esc(t){var d=document.createElement('div');d.textContent=t==null?'':String(t);return d.innerHTML}
+    document.getElementById('pr-sum').textContent=j.count+' review'+(j.count>1?'s':'')+' · average '+j.average+' ★ — real parents, checked by our team.';
+    document.getElementById('pr-list').innerHTML=j.reviews.map(function(r){
+      return '<div class="pr">'+(r.photo?'<img loading="lazy" src="'+esc(r.photo)+'" alt="'+esc(r.child)+' with Unlock IQ material">':'')+
+        '<div class="s">'+'★'.repeat(r.rating)+'<i>'+'★'.repeat(5-r.rating)+'</i></div><p>“'+esc(r.text)+'”</p>'+
+        '<div class="w"><b>'+esc(r.child)+'</b> · Class '+esc(r['class'])+' · '+esc(r.city)+(r.verified?'<span class="v">✓ Verified buyer</span>':'')+'<br>'+esc(r.product)+'</div></div>';
+    }).join('');
+    box.hidden=false;
+  }).catch(function(){});
+})();
