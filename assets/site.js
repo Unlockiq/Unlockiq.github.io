@@ -200,3 +200,23 @@
     }
   }
 })();
+
+/* Ganit Diwas strip (until 22 Dec 2026, 8 PM IST): one slim line under the header on every page; × hides it for a day. */
+(function(){
+  var END=Date.parse('2026-12-22T20:00:00+05:30'); if(Date.now()>END || /^\/(ganit-diwas|registered)\//.test(location.pathname)) return;
+  try{ if(Date.now()-(+localStorage.getItem('uiq_gd_strip')||0) < 864e5) return; }catch(e){}
+  var hdr=document.querySelector('header.header'); if(!hdr) return;
+  var live=Date.now()>=Date.parse('2026-12-22T08:00:00+05:30');
+  var st=document.createElement('style'); st.textContent=
+   ".gds{background:#FFC233;color:#1E1B4B;font-family:inherit;position:relative}.gds a{display:block;text-align:center;color:inherit;text-decoration:none;padding:9px 44px;font-weight:700;font-size:.95rem;line-height:1.35}"+
+   ".gds a u{text-decoration:none;background:#1E1B4B;color:#FFC233;border-radius:99px;padding:2px 10px;margin-left:6px;white-space:nowrap}.gds .l{display:none}"+
+   ".gds button{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:1.3rem;color:#1E1B4B;cursor:pointer;padding:4px 10px;opacity:.7}"+
+   "@media(max-width:700px){.gds a{font-size:.85rem;padding:8px 38px 8px 12px}.gds .s{display:none}.gds .l{display:inline}}";
+  document.head.appendChild(st);
+  var el=document.createElement('div'); el.className='gds';
+  el.innerHTML='<a href="/ganit-diwas/">🧮 '+(live?'<b>Ganit Diwas is LIVE</b> · solve maths till 8 PM today':
+    '<span class="s"><b>Ganit Diwas 22 Challenge</b> · 22 Dec, 8 AM – 8 PM · Free for Classes 1–11 · celebrate Ramanujan\'s birthday</span><span class="l"><b>Ganit Diwas</b> · 22 Dec · free maths challenge</span>')+
+    '<u>'+(live?'Join now':'Register free')+' →</u></a><button aria-label="Hide">×</button>';
+  hdr.parentNode.insertBefore(el, hdr.nextSibling);
+  el.querySelector('button').onclick=function(){ el.remove(); try{localStorage.setItem('uiq_gd_strip',String(Date.now()));}catch(e){} };
+})();
