@@ -131,6 +131,7 @@
 (function(){
   if(/^\/(registered|ganit-diwas)\//.test(location.pathname)) return;
   var GD=Date.now()<Date.parse('2026-12-22T20:00:00+05:30');   // Ganit Diwas pop-up until the challenge closes, then the readiness test again
+  if(GD) return;   // the centred Ganit Diwas pop-up (below) runs instead
   var KEY=GD?'uiq_gd_popup':'uiq_rt_popup', DAYS=GD?2:3;
   try{ var t=+localStorage.getItem(KEY)||0; if(Date.now()-t < DAYS*864e5) return; }catch(e){}
   var URL=GD?'/ganit-diwas/':'https://papers.unlockiqinstitute.com/test?src=popup', shown=false;
@@ -201,22 +202,41 @@
   }
 })();
 
-/* Ganit Diwas strip (until 22 Dec 2026, 8 PM IST): one slim line under the header on every page; × hides it for a day. */
+
+/* Ganit Diwas centred pop-up with Ramanujan's portrait — until 22 Dec 2026, 8 PM IST. Once per 2 days (every 3 h on the day). */
 (function(){
-  var END=Date.parse('2026-12-22T20:00:00+05:30'); if(Date.now()>END || /^\/(ganit-diwas|registered)\//.test(location.pathname)) return;
-  try{ if(Date.now()-(+localStorage.getItem('uiq_gd_strip')||0) < 864e5) return; }catch(e){}
-  var hdr=document.querySelector('header.header'); if(!hdr) return;
-  var live=Date.now()>=Date.parse('2026-12-22T08:00:00+05:30');
-  var st=document.createElement('style'); st.textContent=
-   ".gds{background:#FFC233;color:#1E1B4B;font-family:inherit;position:relative}.gds a{display:block;text-align:center;color:inherit;text-decoration:none;padding:9px 44px;font-weight:700;font-size:.95rem;line-height:1.35}"+
-   ".gds a u{text-decoration:none;background:#1E1B4B;color:#FFC233;border-radius:99px;padding:2px 10px;margin-left:6px;white-space:nowrap}.gds .l{display:none}"+
-   ".gds button{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:1.3rem;color:#1E1B4B;cursor:pointer;padding:4px 10px;opacity:.7}"+
-   "@media(max-width:700px){.gds a{font-size:.85rem;padding:8px 38px 8px 12px}.gds .s{display:none}.gds .l{display:inline}}";
-  document.head.appendChild(st);
-  var el=document.createElement('div'); el.className='gds';
-  el.innerHTML='<a href="/ganit-diwas/">🧮 '+(live?'<b>Ganit Diwas is LIVE</b> · solve maths till 8 PM today':
-    '<span class="s"><b>Ganit Diwas 22 Challenge</b> · 22 Dec, 8 AM – 8 PM · Free for Classes 1–11 · celebrate Ramanujan\'s birthday</span><span class="l"><b>Ganit Diwas</b> · 22 Dec · free maths challenge</span>')+
-    '<u>'+(live?'Join now':'Register free')+' →</u></a><button aria-label="Hide">×</button>';
-  hdr.parentNode.insertBefore(el, hdr.nextSibling);
-  el.querySelector('button').onclick=function(){ el.remove(); try{localStorage.setItem('uiq_gd_strip',String(Date.now()));}catch(e){} };
+  var END=Date.parse('2026-12-22T20:00:00+05:30'), START=Date.parse('2026-12-22T08:00:00+05:30');
+  if(Date.now()>END || /^\/(registered|ganit-diwas)\//.test(location.pathname)) return;
+  var live=Date.now()>=START, KEY='uiq_gd_modal', GAP=live?3*3600e3:2*864e5;
+  try{ if(Date.now()-(+localStorage.getItem(KEY)||0) < GAP) return; }catch(e){}
+  var css=".gdm-o{position:fixed;inset:0;z-index:90;background:rgba(20,16,50,.62);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;transition:opacity .3s}"+
+  ".gdm-o.in{opacity:1}.gdm{position:relative;display:flex;width:640px;max-width:100%;max-height:calc(100vh - 32px);overflow:auto;background:#FFFBF2;border-radius:24px;box-shadow:0 24px 70px rgba(0,0,0,.45);transform:scale(.92);transition:transform .35s cubic-bezier(.2,.9,.3,1.2);font-family:inherit}"+
+  ".gdm-o.in .gdm{transform:none}.gdm-p{flex:0 0 230px;background:#1E1B4B;position:relative}.gdm-p picture{position:absolute;inset:0;display:block}.gdm-p img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:grayscale(1) contrast(1.05)}"+
+  ".gdm-p span{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;background:linear-gradient(transparent,rgba(20,16,50,.92));color:#fff;font-size:.78rem;text-align:center;line-height:1.35}.gdm-p span b{display:block;font-size:.95rem;color:#FFC233}"+
+  ".gdm-b{padding:24px 24px 20px;flex:1}.gdm-k{display:inline-block;background:#4C1188;color:#FFC233;font-weight:800;font-size:.72rem;letter-spacing:.08em;padding:4px 11px;border-radius:99px}"+
+  ".gdm h3{margin:.5em 0 .25em;font-size:1.6rem;line-height:1.15;color:#1E1B4B}.gdm h3 em{font-style:normal;color:#B45309}.gdm p{margin:0 0 10px;color:#333;font-size:.98rem}"+
+  ".gdm ul{list-style:none;margin:0 0 16px;padding:0;font-size:.94rem;color:#333}.gdm li{margin:5px 0}"+
+  ".gdm a.go{display:block;text-align:center;background:#FF6B35;color:#fff;font-weight:800;text-decoration:none;padding:13px;border-radius:999px;font-size:1.05rem;box-shadow:0 6px 16px rgba(255,107,53,.35)}"+
+  ".gdm .sm{display:block;margin:10px auto 0;background:none;border:0;color:#666;font-size:.85rem;cursor:pointer}"+
+  ".gdm .x{position:absolute;top:8px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:1.4rem;line-height:1;cursor:pointer;color:#1E1B4B;z-index:2}"+
+  "@media(max-width:600px){.gdm{flex-direction:column;border-radius:20px}.gdm-p{flex:none;height:250px}.gdm-p img{object-position:50% 26%}.gdm-p span{display:none}.gdm-b{padding:18px 18px 16px}.gdm h3{font-size:1.35rem}}";
+  function show(){
+    var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
+    var o=document.createElement('div'); o.className='gdm-o';
+    o.innerHTML='<div class="gdm" role="dialog" aria-modal="true" aria-label="Ganit Diwas 22 Challenge"><button class="x" aria-label="Close">×</button>'+
+      '<div class="gdm-p"><picture><source srcset="/assets/img/web/ramanujan.webp" type="image/webp"><img src="/assets/img/web/ramanujan.jpg" alt="Srinivasa Ramanujan"></picture>'+
+      '<span><b>Srinivasa Ramanujan</b>22 December 1887 – 1920</span></div>'+
+      '<div class="gdm-b"><span class="gdm-k">'+(live?'LIVE NOW · TILL 8 PM TODAY':'22 DECEMBER · NATIONAL MATHEMATICS DAY')+'</span>'+
+      '<h3>Ganit Diwas <em>22 Challenge</em></h3><p>Celebrate <b>Srinivasa Ramanujan</b>\'s birthday by solving maths!</p>'+
+      '<ul><li>🧮 Solve at least <b>22 sums</b> online — any device</li><li>⏰ <b>22 Dec · 8 AM – 8 PM</b> · join any time</li><li>🏅 E-certificate &amp; live leaderboard</li><li>👫 Team up with friends in a Ganit Gang</li><li>🆓 <b>Free</b> for Classes 1–11</li></ul>'+
+      '<a class="go" href="'+(live?'https://papers.unlockiqinstitute.com/ganit?src=popup':'/ganit-diwas/')+'">'+(live?'Start solving →':'Register free →')+'</a><button class="sm">Maybe later</button></div></div>';
+    document.body.appendChild(o);
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ o.classList.add('in'); }); });
+    function close(){ o.classList.remove('in'); try{localStorage.setItem(KEY,String(Date.now()));}catch(e){} document.removeEventListener('keydown',esc); setTimeout(function(){o.remove();},320); }
+    function esc(e){ if(e.key==='Escape') close(); }
+    o.querySelector('.x').onclick=close; o.querySelector('.sm').onclick=close; o.addEventListener('click',function(e){ if(e.target===o) close(); });
+    document.addEventListener('keydown',esc);
+    o.querySelector('.go').addEventListener('click',function(){ try{localStorage.setItem(KEY,String(Date.now()+30*864e5));}catch(e){} });
+  }
+  setTimeout(show, 4000);
 })();
