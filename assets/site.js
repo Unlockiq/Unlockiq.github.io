@@ -126,3 +126,36 @@
     box.hidden=false;
   }).catch(function(){});
 })();
+
+/* Free Olympiad Readiness Test pop-up: appears after 8 s or 35% scroll, once every 3 days per visitor. */
+(function(){
+  if(/^\/registered\//.test(location.pathname)) return;
+  var KEY='uiq_rt_popup', DAYS=3;
+  try{ var t=+localStorage.getItem(KEY)||0; if(Date.now()-t < DAYS*864e5) return; }catch(e){}
+  var URL='https://papers.unlockiqinstitute.com/test?src=popup', shown=false;
+  var css=".rtp{position:fixed;left:20px;bottom:20px;z-index:80;width:360px;max-width:calc(100vw - 32px);background:#fff;border-radius:20px;box-shadow:0 18px 50px rgba(30,27,75,.35);overflow:hidden;transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.9,.3,1.2);font-family:inherit}"+
+  ".rtp.in{transform:none}.rtp .hd{background:linear-gradient(120deg,#1E1B4B,#7A1FA2);color:#fff;padding:16px 18px 14px;position:relative}"+
+  ".rtp .tg{display:inline-block;background:#FFC233;color:#1E1B4B;font-weight:800;font-size:.72rem;letter-spacing:.08em;padding:3px 10px;border-radius:99px}"+
+  ".rtp h3{color:#fff;margin:.45em 0 .1em;font-size:1.25rem;line-height:1.2}.rtp h3 b{background:#FFC233;color:#1E1B4B;padding:0 6px;border-radius:6px}"+
+  ".rtp .x{position:absolute;top:8px;right:10px;background:none;border:0;color:#fff;font-size:1.5rem;line-height:1;cursor:pointer;opacity:.85;padding:4px 8px}"+
+  ".rtp .bd{padding:14px 18px 18px}.rtp ul{margin:0 0 12px;padding:0;list-style:none;font-size:.93rem;color:#333}.rtp li{margin:4px 0}"+
+  ".rtp a.go{display:block;text-align:center;background:#FF6B35;color:#fff;font-weight:800;text-decoration:none;padding:12px;border-radius:999px}"+
+  ".rtp .sm{display:block;text-align:center;margin-top:8px;font-size:.8rem;color:#666;background:none;border:0;cursor:pointer;width:100%}"+
+  "@media(max-width:600px){.rtp{left:12px;right:12px;bottom:12px;width:auto}}";
+  function show(){
+    if(shown) return; shown=true;
+    var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
+    var d=document.createElement('div'); d.className='rtp'; d.setAttribute('role','dialog'); d.setAttribute('aria-label','Free Olympiad Readiness Test');
+    d.innerHTML='<div class="hd"><span class="tg">FREE · CLASSES 1–11</span><button class="x" aria-label="Close">×</button>'+
+      '<h3>How ready is your child? Take the <b>Olympiad Readiness Test</b></h3></div>'+
+      '<div class="bd"><ul><li>✅ 15 questions · 15 minutes · maths + reasoning</li><li>✅ Instant score and topic-by-topic report</li><li>✅ A fresh question set every attempt</li></ul>'+
+      '<a class="go" href="'+URL+'">Start the free test →</a><button class="sm">Maybe later</button></div>';
+    document.body.appendChild(d);
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ d.classList.add('in'); }); });
+    function close(){ d.classList.remove('in'); try{localStorage.setItem(KEY,String(Date.now()));}catch(e){} setTimeout(function(){d.remove();},500); }
+    d.querySelector('.x').onclick=close; d.querySelector('.sm').onclick=close;
+    d.querySelector('.go').addEventListener('click',function(){ try{localStorage.setItem(KEY,String(Date.now()+30*864e5));}catch(e){} });
+  }
+  setTimeout(show,8000);
+  window.addEventListener('scroll',function(){ var h=document.documentElement; if(h.scrollTop/(h.scrollHeight-h.clientHeight||1)>0.35) show(); },{passive:true});
+})();
