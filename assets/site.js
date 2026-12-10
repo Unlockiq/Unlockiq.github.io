@@ -159,3 +159,39 @@
   setTimeout(show,8000);
   window.addEventListener('scroll',function(){ var h=document.documentElement; if(h.scrollTop/(h.scrollHeight-h.clientHeight||1)>0.35) show(); },{passive:true});
 })();
+
+/* Layout polish (Dec 2026): compact countdown on phones, hero stat chips, tighter hero gap, round WhatsApp button on phones,
+   and "Show more" for the less-visited sections of the Books page on phones. */
+(function(){
+  var css=
+  ".hero-facts.chips{gap:8px}.hero-facts.chips span{background:#fff;border:1px solid var(--line,#E7E2F0);border-radius:999px;padding:6px 12px;font-size:.88rem;white-space:nowrap}"+
+  ".hero{padding-bottom:28px}.hero + .section{padding-top:36px}"+
+  "@media(max-width:700px){"+
+    ".regcd .wrap{flex-wrap:nowrap;gap:8px;padding:8px 12px;justify-content:space-between}"+
+    ".regcd .rc-t{width:auto;font-size:.82rem;text-align:left;line-height:1.2}.regcd .rc-t small{display:none}"+
+    ".regcd .rc-c{gap:4px}.regcd .rc-c div{min-width:34px;font-size:.95rem;padding:4px 3px;border-radius:7px}.regcd .rc-c small{font-size:.5rem;margin-top:1px}"+
+    ".regcd .rc-c div:last-child{display:none}"+
+    ".regcd a.rc-b{padding:8px 12px;font-size:.82rem}"+
+    ".regcd.late .rc-t{font-size:.9rem}"+
+    ".hero-facts.chips span{font-size:.8rem;padding:5px 10px}"+
+    ".wa{width:54px;height:54px;padding:0;border-radius:50%;font-size:0;display:flex;align-items:center;justify-content:center}"+
+    ".wa::before{content:'';width:28px;height:28px;background:no-repeat center/contain url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z'/%3E%3C/svg%3E\")}"+
+    ".more-hidden{display:none}"+
+    ".more-btn{display:block;margin:28px auto 40px;width:calc(100% - 32px);max-width:420px;font:inherit;font-weight:700;background:#fff;border:2px solid #0F766E;color:#0F766E;border-radius:999px;padding:12px 22px;cursor:pointer}"+
+  "}"+
+  "@media(min-width:701px){.more-btn{display:none}}";
+  var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
+  // Books page: on phones, fold Free downloads + Bookmarks behind one button (opens automatically if linked to directly)
+  if(/^\/books\/?$/.test(location.pathname)){
+    var secs=['free','bookmarks'].map(function(id){return document.getElementById(id)}).filter(Boolean);
+    if(!secs.length) return;
+    var want=secs.some(function(s){return location.hash==='#'+s.id});
+    if(!want){
+      secs.forEach(function(s){s.classList.add('more-hidden')});
+      var b=document.createElement('button'); b.type='button'; b.className='more-btn'; b.textContent='Show more: free downloads & bookmarks';
+      secs[0].parentNode.insertBefore(b,secs[0]);
+      b.onclick=function(){ secs.forEach(function(s){s.classList.remove('more-hidden')}); b.remove(); };
+      window.addEventListener('hashchange',function(){ if(secs.some(function(s){return location.hash==='#'+s.id})) b.onclick(); });
+    }
+  }
+})();
