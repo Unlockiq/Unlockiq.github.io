@@ -129,10 +129,11 @@
 
 /* Free Olympiad Readiness Test pop-up: appears after 8 s or 35% scroll, once every 3 days per visitor. */
 (function(){
-  if(/^\/registered\//.test(location.pathname)) return;
-  var KEY='uiq_rt_popup', DAYS=3;
+  if(/^\/(registered|ganit-diwas)\//.test(location.pathname)) return;
+  var GD=Date.now()<Date.parse('2026-12-22T20:00:00+05:30');   // Ganit Diwas pop-up until the challenge closes, then the readiness test again
+  var KEY=GD?'uiq_gd_popup':'uiq_rt_popup', DAYS=GD?2:3;
   try{ var t=+localStorage.getItem(KEY)||0; if(Date.now()-t < DAYS*864e5) return; }catch(e){}
-  var URL='https://papers.unlockiqinstitute.com/test?src=popup', shown=false;
+  var URL=GD?'/ganit-diwas/':'https://papers.unlockiqinstitute.com/test?src=popup', shown=false;
   var css=".rtp{position:fixed;left:20px;bottom:20px;z-index:80;width:360px;max-width:calc(100vw - 32px);background:#fff;border-radius:20px;box-shadow:0 18px 50px rgba(30,27,75,.35);overflow:hidden;transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.9,.3,1.2);font-family:inherit}"+
   ".rtp.in{transform:none}.rtp .hd{background:linear-gradient(120deg,#1E1B4B,#7A1FA2);color:#fff;padding:16px 18px 14px;position:relative}"+
   ".rtp .tg{display:inline-block;background:#FFC233;color:#1E1B4B;font-weight:800;font-size:.72rem;letter-spacing:.08em;padding:3px 10px;border-radius:99px}"+
@@ -146,7 +147,11 @@
     if(shown) return; shown=true;
     var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
     var d=document.createElement('div'); d.className='rtp'; d.setAttribute('role','dialog'); d.setAttribute('aria-label','Free Olympiad Readiness Test');
-    d.innerHTML='<div class="hd"><span class="tg">FREE · CLASSES 1–11</span><button class="x" aria-label="Close">×</button>'+
+    if(GD){ d.innerHTML='<div class="hd"><span class="tg">22 DEC · NATIONAL MATHEMATICS DAY</span><button class="x" aria-label="Close">×</button>'+
+      '<h3>Join the <b>Ganit Diwas 22 Challenge</b></h3></div>'+
+      '<div class="bd"><ul><li>🧮 Solve 22 sums on Ramanujan\'s birthday</li><li>⏰ 22 December · 8 AM – 8 PM · join any time</li><li>🏅 E-certificate · live leaderboard · free</li></ul>'+
+      '<a class="go" href="'+URL+'">Register free →</a><button class="sm">Maybe later</button></div>'; }
+    else d.innerHTML='<div class="hd"><span class="tg">FREE · CLASSES 1–11</span><button class="x" aria-label="Close">×</button>'+
       '<h3>How ready is your child? Take the <b>Olympiad Readiness Test</b></h3></div>'+
       '<div class="bd"><ul><li>✅ 15 questions · 15 minutes · maths + reasoning</li><li>✅ Instant score and topic-by-topic report</li><li>✅ A fresh question set every attempt</li></ul>'+
       '<a class="go" href="'+URL+'">Start the free test →</a><button class="sm">Maybe later</button></div>';
