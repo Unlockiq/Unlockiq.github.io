@@ -88,8 +88,8 @@
 @media(max-width:600px){.gd-lv{grid-template-columns:repeat(2,1fr)}.gd-sq{grid-template-columns:repeat(4,52px)}}
 </style>
 <script>fetch('https://papers.unlockiqinstitute.com/ganit/stats.json').then(r=>r.json()).then(j=>{var e=document.getElementById('gd-count');
- if(j.points>0) e.innerHTML='<b>'+j.points.toLocaleString('en-IN')+'</b> points scored · <b>'+j.champions.toLocaleString('en-IN')+'</b> champions so far';
- else if(j.registered>=50) e.innerHTML='<b>'+j.registered.toLocaleString('en-IN')+'</b> children registered so far';}).catch(()=>{});</script>
+ if(j.points>0) e.innerHTML='<b>'+j.points.toLocaleString('en-IN')+'</b> points scored · <b>'+j.solved.toLocaleString('en-IN')+'</b> sums solved so far!';
+ else e.innerHTML='🎉 Many of your school friends have already registered — join them!';}).catch(()=>{});</script>
 </main>
 <footer class="footer"><div class="wrap">
   <div class="fgrid">
