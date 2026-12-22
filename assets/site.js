@@ -130,7 +130,7 @@
 /* Free Olympiad Readiness Test pop-up: appears after 8 s or 35% scroll, once every 3 days per visitor. */
 (function(){
   if(/^\/(registered|ganit-diwas)\//.test(location.pathname)) return;
-  var GD=Date.now()<Date.parse('2026-12-22T20:00:00+05:30');   // Ganit Diwas pop-up until the challenge closes, then the readiness test again
+  var GD=Date.now()<Date.parse('2026-12-22T23:59:59+05:30');   // Ganit Diwas pop-up until the challenge closes, then the readiness test again
   if(GD) return;   // the centred Ganit Diwas pop-up (below) runs instead
   var KEY=GD?'uiq_gd_popup':'uiq_rt_popup', DAYS=GD?2:3;
   try{ var t=+localStorage.getItem(KEY)||0; if(Date.now()-t < DAYS*864e5) return; }catch(e){}
@@ -150,7 +150,7 @@
     var d=document.createElement('div'); d.className='rtp'; d.setAttribute('role','dialog'); d.setAttribute('aria-label','Free Olympiad Readiness Test');
     if(GD){ d.innerHTML='<div class="hd"><span class="tg">22 DEC · NATIONAL MATHEMATICS DAY</span><button class="x" aria-label="Close">×</button>'+
       '<h3>Join the <b>Ganit Diwas 22 Challenge</b></h3></div>'+
-      '<div class="bd"><ul><li>🧮 Solve 22 sums on Ramanujan\'s birthday</li><li>⏰ 22 December · 8 AM – 8 PM · join any time</li><li>🏅 E-certificate · live leaderboard · free</li></ul>'+
+      '<div class="bd"><ul><li>🧮 Solve 22 sums on Ramanujan\'s birthday</li><li>⏰ 22 December · 8 AM – 11:59 PM · join any time</li><li>🏅 E-certificate · live leaderboard · free</li></ul>'+
       '<a class="go" href="'+URL+'">Register free →</a><button class="sm">Maybe later</button></div>'; }
     else d.innerHTML='<div class="hd"><span class="tg">FREE · CLASSES 1–11</span><button class="x" aria-label="Close">×</button>'+
       '<h3>How ready is your child? Take the <b>Olympiad Readiness Test</b></h3></div>'+
@@ -205,7 +205,7 @@
 
 /* Ganit Diwas centred pop-up with Ramanujan's portrait — until 22 Dec 2026, 8 PM IST. Once per 2 days (every 3 h on the day). */
 (function(){
-  var END=Date.parse('2026-12-22T20:00:00+05:30'), START=Date.parse('2026-12-22T08:00:00+05:30');
+  var END=Date.parse('2026-12-22T23:59:59+05:30'), START=Date.parse('2026-12-22T08:00:00+05:30');
   if(Date.now()>END || /^\/(registered|ganit-diwas)\//.test(location.pathname)) return;
   var live=Date.now()>=START, KEY='uiq_gd_modal', GAP=live?3*3600e3:2*864e5;
   if(live) return;   // on the day, the big Live Scoreboard banner (below) takes over
@@ -227,9 +227,9 @@
     o.innerHTML='<div class="gdm" role="dialog" aria-modal="true" aria-label="Ganit Diwas 22 Challenge"><button class="x" aria-label="Close">×</button>'+
       '<div class="gdm-p"><picture><source srcset="/assets/img/web/ramanujan.webp" type="image/webp"><img src="/assets/img/web/ramanujan.jpg" alt="Srinivasa Ramanujan"></picture>'+
       '<span><b>Srinivasa Ramanujan</b>22 December 1887 – 1920</span></div>'+
-      '<div class="gdm-b"><span class="gdm-k">'+(live?'LIVE NOW · TILL 8 PM TODAY':'22 DECEMBER · NATIONAL MATHEMATICS DAY')+'</span>'+
+      '<div class="gdm-b"><span class="gdm-k">'+(live?'LIVE NOW · TILL 11:59 PM TONIGHT':'22 DECEMBER · NATIONAL MATHEMATICS DAY')+'</span>'+
       '<h3>Ganit Diwas <em>22 Challenge</em></h3><p>Celebrate <b>Srinivasa Ramanujan</b>\'s birthday by solving maths!</p>'+
-      '<ul><li>🧮 Solve at least <b>22 sums</b> online — any device</li><li>⏰ <b>22 Dec · 8 AM – 8 PM</b> · join any time</li><li>🏅 E-certificate &amp; live leaderboard</li><li>👫 Team up with friends in a Ganit Gang</li><li>🆓 <b>Free</b> for Classes 1–11</li></ul>'+
+      '<ul><li>🧮 Solve at least <b>22 sums</b> online — any device</li><li>⏰ <b>22 Dec · 8 AM – 11:59 PM</b> · join any time</li><li>🏅 E-certificate &amp; live leaderboard</li><li>👫 Team up with friends in a Ganit Gang</li><li>🆓 <b>Free</b> for Classes 1–11</li></ul>'+
       '<a class="go" href="'+(live?'https://papers.unlockiqinstitute.com/ganit?src=popup':'/ganit-diwas/')+'">'+(live?'Start solving →':'Register free →')+'</a><button class="sm">Maybe later</button></div></div>';
     document.body.appendChild(o);
     requestAnimationFrame(function(){ requestAnimationFrame(function(){ o.classList.add('in'); }); });
@@ -245,7 +245,7 @@
 /* Ganit Diwas LIVE SCOREBOARD banner — 22 Dec 8 AM → 31 Dec. Big, under the header, every page except the Ganit page itself.
    During the challenge: live totals + top 3 + register link. After 8 PM: "Final scoreboard", no register link. */
 (function(){
-  var START=Date.parse('2026-12-22T08:00:00+05:30'), END=Date.parse('2026-12-22T20:00:00+05:30'), HIDE=Date.parse('2026-12-31T23:59:59+05:30'), t=Date.now();
+  var START=Date.parse('2026-12-22T08:00:00+05:30'), END=Date.parse('2026-12-22T23:59:59+05:30'), HIDE=Date.parse('2026-12-31T23:59:59+05:30'), t=Date.now();
   if(t<START || t>HIDE || /^\/registered\//.test(location.pathname)) return;
   var hdr=document.querySelector('header.header'); if(!hdr) return;
   var live=t<END, S='https://papers.unlockiqinstitute.com';
@@ -270,7 +270,7 @@
   var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
   var el=document.createElement('section'); el.className='gsb'; el.setAttribute('aria-label','Ganit Diwas live scoreboard');
   el.innerHTML='<div class="gsb-in"><div class="gsb-ph"><picture><source srcset="/assets/img/web/ramanujan.webp" type="image/webp"><img src="/assets/img/web/ramanujan.jpg" alt="Srinivasa Ramanujan"></picture></div>'+
-    '<div class="gsb-m"><span class="gsb-k">'+(live?'<i></i> LIVE NOW · TILL 8 PM TODAY':'GANIT DIWAS 2026 · FINAL RESULTS')+'</span>'+
+    '<div class="gsb-m"><span class="gsb-k">'+(live?'<i></i> LIVE NOW · TILL 11:59 PM TONIGHT':'GANIT DIWAS 2026 · FINAL RESULTS')+'</span>'+
     '<h2>'+(live?'Live <span>Scoreboard</span>':'Final <span>Scoreboard</span>')+'</h2>'+
     '<p class="gsb-s" id="gsb-s">Ganit Diwas 22 Challenge · celebrating Srinivasa Ramanujan\'s birthday</p><div class="gsb-top" id="gsb-top"></div></div>'+
     '<div class="gsb-c"><a class="b1" href="'+S+'/ganit/live">'+(live?'See the live scoreboard →':'See the final scoreboard →')+'</a>'+
