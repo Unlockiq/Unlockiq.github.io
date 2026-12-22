@@ -97,7 +97,7 @@
       return false;
     }
     var s=Math.floor(d/1000), D=Math.floor(s/86400), H=Math.floor(s%86400/3600), M=Math.floor(s%3600/60), S=s%60;
-    el.innerHTML='<div class="wrap"><div class="rc-t">Register before 31 March 2027<small>₹50 late fee after the deadline · AMO · REAL · RMQ 2026-27</small></div>'+
+    el.innerHTML='<div class="wrap"><div class="rc-t">Olympiads 2026&#8209;27: register before 31&nbsp;March<small>AMO · REAL · RMQ · ₹50 late fee after the deadline</small></div>'+
       '<div class="rc-c" aria-live="off"><div>'+D+'<small>DAYS</small></div><div>'+p(H)+'<small>HRS</small></div><div>'+p(M)+'<small>MIN</small></div><div>'+p(S)+'<small>SEC</small></div></div>'+
       '<a class="rc-b" href="'+REG+'" rel="noopener">Register now →</a></div>';
     return true;
@@ -249,7 +249,7 @@
   if(t<START || t>HIDE || /^\/registered\//.test(location.pathname)) return;
   var hdr=document.querySelector('header.header'); if(!hdr) return;
   var live=t<END, S='https://papers.unlockiqinstitute.com';
-  var css=".gsb{background:linear-gradient(120deg,#1E1B4B 0%,#4C1188 55%,#7A1FA2 80%,#B45309 100%);color:#fff;position:relative;overflow:hidden}"+
+  var css=".gsb{background:linear-gradient(120deg,#1E1B4B 0%,#4C1188 55%,#7A1FA2 80%,#B45309 100%);color:#fff;position:relative;overflow:hidden;border-bottom:18px solid #FFFBF5}"+
   ".gsb:before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 2px,transparent 2px);background-size:28px 28px}"+
   ".gsb-in{position:relative;max-width:1180px;margin:0 auto;padding:22px 20px 18px;display:flex;gap:26px;align-items:center}"+
   ".gsb-ph{flex:0 0 150px;height:150px;border-radius:50%;overflow:hidden;border:5px solid #FFC233;box-shadow:0 10px 30px rgba(0,0,0,.4)}"+
