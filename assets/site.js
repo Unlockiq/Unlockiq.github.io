@@ -246,7 +246,7 @@
    During the challenge: live totals + top 3 + register link. After 8 PM: "Final scoreboard", no register link. */
 (function(){
   var START=Date.parse('2026-12-22T08:00:00+05:30'), END=Date.parse('2026-12-22T23:59:59+05:30'), HIDE=Date.parse('2026-12-31T23:59:59+05:30'), t=Date.now();
-  if(t<START || t>HIDE || /^\/registered\//.test(location.pathname)) return;
+  if(t<START || t>HIDE || /^\/(registered|live-events)\//.test(location.pathname)) return;
   var hdr=document.querySelector('header.header'); if(!hdr) return;
   var live=t<END, S='https://papers.unlockiqinstitute.com';
   var css=".gsb{background:linear-gradient(120deg,#1E1B4B 0%,#4C1188 55%,#7A1FA2 80%,#B45309 100%);color:#fff;position:relative;overflow:hidden;border-bottom:18px solid #FFFBF5}"+
@@ -255,6 +255,7 @@
   ".gsb-ph{flex:0 0 150px;height:150px;border-radius:50%;overflow:hidden;border:5px solid #FFC233;box-shadow:0 10px 30px rgba(0,0,0,.4)}"+
   ".gsb-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:grayscale(1) contrast(1.06);display:block}"+
   ".gsb-m{flex:1;min-width:0}.gsb-k{display:inline-flex;align-items:center;gap:8px;background:#FFC233;color:#1E1B4B;font-weight:800;font-size:.8rem;letter-spacing:.08em;padding:5px 12px;border-radius:99px}"+
+  ".gsb-k.fl{background:#DC2626;color:#fff;border:2px solid #FFD21F;font-size:.95rem;animation:gsbf 1s steps(1,end) infinite}.gsb-k.fl i{background:#FFD21F;animation:none}@keyframes gsbf{50%{background:#FFD21F;color:#7F0D0D}}@media(prefers-reduced-motion:reduce){.gsb-k.fl{animation:none}}"+
   ".gsb-k i{width:9px;height:9px;border-radius:50%;background:#DC2626;display:inline-block;animation:gsbp 1.2s infinite}@keyframes gsbp{50%{opacity:.25}}"+
   ".gsb h2{color:#fff;font-size:2.9rem;line-height:1.02;margin:.25em 0 .15em;font-weight:800;letter-spacing:-.02em}.gsb h2 span{color:#FFC233}"+
   ".gsb-s{font-size:1.02rem;opacity:.95;margin:0}.gsb-s b{color:#FFC233}"+
@@ -265,16 +266,16 @@
   ".gsb-c a.b2{display:block;background:#FF6B35;color:#fff;font-weight:800;text-decoration:none;padding:13px 20px 10px;border-radius:18px;font-size:1.14rem;line-height:1.2;box-shadow:0 8px 22px rgba(255,107,53,.45);border:2px solid #FFC233}"+
   ".gsb-c a.b2 u{text-decoration:none;background:#FFC233;color:#1E1B4B;padding:0 7px;border-radius:6px}.gsb-c a.b2 small{display:block;font-size:.8rem;font-weight:600;opacity:.95;margin-top:4px}.gsb-r{color:#fff;font-size:.86rem}.gsb-r b{color:#FFC233}.gsb-r a{color:#FFC233;font-weight:700}"+
   ".gsb-x{position:absolute;top:6px;right:8px;background:none;border:0;color:#fff;opacity:.7;font-size:1.4rem;cursor:pointer;z-index:2}"+
-  "@media(max-width:820px){.gsb-in{flex-wrap:wrap;gap:14px;padding:18px 16px 16px}.gsb-ph{flex-basis:92px;height:92px;border-width:4px}"+
+  "@media(max-width:820px){.gsb-k.fl{font-size:.7rem;letter-spacing:.02em;padding:6px 10px;white-space:nowrap}.gsb-in{flex-wrap:wrap;gap:14px;padding:18px 16px 16px}.gsb-ph{flex-basis:92px;height:92px;border-width:4px}"+
   ".gsb-m{flex:1 1 calc(100% - 110px)}.gsb h2{font-size:1.85rem}.gsb-s{font-size:.92rem}.gsb-c{flex:1 1 100%;width:auto}.gsb-c a.b2{font-size:1.12rem;padding:13px 16px 10px}.gsb-top span{font-size:.82rem}}";
   var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
   var el=document.createElement('section'); el.className='gsb'; el.setAttribute('aria-label','Ganit Diwas live scoreboard');
   el.innerHTML='<div class="gsb-in"><div class="gsb-ph"><picture><source srcset="/assets/img/web/ramanujan.webp" type="image/webp"><img src="/assets/img/web/ramanujan.jpg" alt="Srinivasa Ramanujan"></picture></div>'+
-    '<div class="gsb-m"><span class="gsb-k">'+(live?'<i></i> LIVE NOW · TILL 11:59 PM TONIGHT':'GANIT DIWAS 2026 · FINAL RESULTS')+'</span>'+
+    '<div class="gsb-m"><span class="gsb-k'+(live?' fl':'')+'">'+(live?'<i></i> LIVE NOW · TILL 11:59 PM TONIGHT':'GANIT DIWAS 2026 · FINAL RESULTS')+'</span>'+
     '<h2>'+(live?'Live <span>Scoreboard</span>':'Final <span>Scoreboard</span>')+'</h2>'+
     '<p class="gsb-s" id="gsb-s">Ganit Diwas 22 Challenge · celebrating Srinivasa Ramanujan\'s birthday</p><div class="gsb-top" id="gsb-top"></div></div>'+
     '<div class="gsb-c"><a class="b1" href="'+S+'/ganit/live">'+(live?'See the live scoreboard →':'See the final scoreboard →')+'</a>'+
-    (live?'<a class="b2" href="'+S+'/ganit?src=banner">Register <u>FREE</u> for Ganit Diwas Today →<small>New here? Join now &amp; start solving instantly</small></a><div class="gsb-r">📩 Registered? Email in <b>Spam/Promotions</b>? · <a href="'+S+'/ganit/find">Find my challenge link →</a></div>':'<div class="gsb-r">Certificates are emailed to every child who scored 22+</div>')+'</div></div>';
+    (live?'<a class="b2" href="'+S+'/ganit?src=banner">Register <u>FREE</u> for Ganit Diwas Today →<small>New here? Join now &amp; start solving instantly</small></a><div class="gsb-r">📩 Registered? Email in <b>Spam/Promotions</b>? · <a href="'+S+'/ganit/find">Find my challenge link →</a></div>':'<a class="b2" href="/live-events/">Next <u>FREE</u> live events →<small>26 Jan: Republic Day Puzzle Challenge</small></a><div class="gsb-r">Certificates are emailed to every child who scored 22+</div>')+'</div></div>';
   hdr.parentNode.insertBefore(el, hdr.nextSibling);
   function load(){
     fetch(S+'/ganit/stats.json').then(function(r){return r.json()}).then(function(j){
@@ -284,4 +285,20 @@
     }).catch(function(){});
   }
   load(); if(live) setInterval(load, 60000);
+})();
+
+/* "FREE LIVE Events" menu item on every page (flashes red/yellow, once a second). */
+(function(){
+  var ul=document.querySelector('.nav-links'); if(!ul || ul.querySelector('.lev-li')) return;
+  var BP=900;   // same width at which the menu collapses into ☰
+  var st=document.createElement('style'); st.textContent=
+    ".nav-links .lev-li a,.nav-links .lev-li a:hover{background:#C8102E;color:#fff;font-weight:800;border-radius:99px;padding:6px 11px;white-space:nowrap;border:2px solid #FFD21F;animation:levf 1.6s steps(1,end) infinite}"+
+    "@keyframes levf{50%{background:#FFD21F;color:#6B0010;border-color:#C8102E}}"+
+    "@media(min-width:901px) and (max-width:1240px){.lev-li .lf{display:none}}.lev-top{display:none;background:#C8102E;color:#fff!important;text-align:center;text-decoration:none;font-weight:800;font-size:1.02rem;padding:11px 10px;border-bottom:4px solid #FFD21F}.lev-top b{display:inline-block;background:#FFD21F;color:#6B0010;border-radius:6px;padding:1px 8px;margin:0 2px;animation:levg 1.6s steps(1,end) infinite}@keyframes levg{50%{background:#fff}}"+
+    "@media(max-width:"+BP+"px){.lev-top{display:block}}@media(prefers-reduced-motion:reduce){.nav-links .lev-li a,.lev-top b{animation:none}}";
+  document.head.appendChild(st);
+  var li=document.createElement('li'); li.className='lev-li'; li.innerHTML='<a href="/live-events/"><span class="lf">FREE </span>LIVE Events</a>';
+  ul.insertBefore(li, ul.firstElementChild);
+  var hdr=document.querySelector('header.header');
+  if(hdr && !/^\/live-events\//.test(location.pathname)){ var a=document.createElement('a'); a.className='lev-top'; a.href='/live-events/'; a.innerHTML='<b>FREE</b> Maths &amp; Puzzles LIVE Events →'; hdr.parentNode.insertBefore(a, hdr); }
 })();
