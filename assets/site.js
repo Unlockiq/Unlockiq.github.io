@@ -258,13 +258,15 @@
   ".gsb-k i{width:9px;height:9px;border-radius:50%;background:#DC2626;display:inline-block;animation:gsbp 1.2s infinite}@keyframes gsbp{50%{opacity:.25}}"+
   ".gsb h2{color:#fff;font-size:2.9rem;line-height:1.02;margin:.25em 0 .15em;font-weight:800;letter-spacing:-.02em}.gsb h2 span{color:#FFC233}"+
   ".gsb-s{font-size:1.02rem;opacity:.95;margin:0}.gsb-s b{color:#FFC233}"+
-  ".gsb-top{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.gsb-top span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:4px 12px;font-size:.9rem;white-space:nowrap}"+
+  ".gsb-top{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.gsb-top span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:4px 10px;font-size:.85rem;white-space:nowrap}"+
   ".gsb-c{flex:0 0 auto;display:flex;flex-direction:column;gap:10px;align-items:stretch;text-align:center}"+
   ".gsb-c a.b1{background:#FFC233;color:#1E1B4B;font-weight:800;text-decoration:none;padding:14px 26px;border-radius:999px;font-size:1.08rem;box-shadow:0 8px 20px rgba(0,0,0,.3)}"+
-  ".gsb-c a.b1:hover{filter:brightness(1.06)}.gsb-r{color:#fff;font-size:.92rem}.gsb-r a{color:#FFC233;font-weight:700}"+
+  ".gsb-c a.b1:hover,.gsb-c a.b2:hover{filter:brightness(1.06)}"+
+  ".gsb-c a.b2{display:block;background:#FF6B35;color:#fff;font-weight:800;text-decoration:none;padding:13px 20px 10px;border-radius:18px;font-size:1.14rem;line-height:1.2;box-shadow:0 8px 22px rgba(255,107,53,.45);border:2px solid #FFC233}"+
+  ".gsb-c a.b2 u{text-decoration:none;background:#FFC233;color:#1E1B4B;padding:0 7px;border-radius:6px}.gsb-c a.b2 small{display:block;font-size:.8rem;font-weight:600;opacity:.95;margin-top:4px}.gsb-r{color:#fff;font-size:.92rem}.gsb-r a{color:#FFC233;font-weight:700}"+
   ".gsb-x{position:absolute;top:6px;right:8px;background:none;border:0;color:#fff;opacity:.7;font-size:1.4rem;cursor:pointer;z-index:2}"+
   "@media(max-width:820px){.gsb-in{flex-wrap:wrap;gap:14px;padding:18px 16px 16px}.gsb-ph{flex-basis:92px;height:92px;border-width:4px}"+
-  ".gsb-m{flex:1 1 calc(100% - 110px)}.gsb h2{font-size:1.85rem}.gsb-s{font-size:.92rem}.gsb-c{flex:1 1 100%}.gsb-top span{font-size:.82rem}}";
+  ".gsb-m{flex:1 1 calc(100% - 110px)}.gsb h2{font-size:1.85rem}.gsb-s{font-size:.92rem}.gsb-c{flex:1 1 100%}.gsb-c a.b2{font-size:1.12rem;padding:13px 16px 10px}.gsb-top span{font-size:.82rem}}";
   var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
   var el=document.createElement('section'); el.className='gsb'; el.setAttribute('aria-label','Ganit Diwas live scoreboard');
   el.innerHTML='<div class="gsb-in"><div class="gsb-ph"><picture><source srcset="/assets/img/web/ramanujan.webp" type="image/webp"><img src="/assets/img/web/ramanujan.jpg" alt="Srinivasa Ramanujan"></picture></div>'+
@@ -272,7 +274,7 @@
     '<h2>'+(live?'Live <span>Scoreboard</span>':'Final <span>Scoreboard</span>')+'</h2>'+
     '<p class="gsb-s" id="gsb-s">Ganit Diwas 22 Challenge · celebrating Srinivasa Ramanujan\'s birthday</p><div class="gsb-top" id="gsb-top"></div></div>'+
     '<div class="gsb-c"><a class="b1" href="'+S+'/ganit/live">'+(live?'See the live scoreboard →':'See the final scoreboard →')+'</a>'+
-    (live?'<div class="gsb-r">New here? <a href="'+S+'/ganit?src=banner">Register free &amp; start solving →</a></div>':'<div class="gsb-r">Certificates are emailed to every child who scored 22+</div>')+'</div></div>';
+    (live?'<a class="b2" href="'+S+'/ganit?src=banner">Register <u>FREE</u> for Ganit Diwas Today →<small>New here? Join now &amp; start solving instantly</small></a>':'<div class="gsb-r">Certificates are emailed to every child who scored 22+</div>')+'</div></div>';
   hdr.parentNode.insertBefore(el, hdr.nextSibling);
   function load(){
     fetch(S+'/ganit/stats.json').then(function(r){return r.json()}).then(function(j){
