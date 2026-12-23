@@ -242,49 +242,33 @@
   setTimeout(show, 4000);
 })();
 
-/* Ganit Diwas LIVE SCOREBOARD banner — 22 Dec 8 AM → 31 Dec. Big, under the header, every page except the Ganit page itself.
-   During the challenge: live totals + top 3 + register link. After 8 PM: "Final scoreboard", no register link. */
+/* Ganit Diwas RESULTS banner — small strip under the header till 5 January: certificates, worksheets, next events. Closed with × = hidden on that device. */
 (function(){
-  var START=Date.parse('2026-12-22T08:00:00+05:30'), END=Date.parse('2026-12-22T23:59:59+05:30'), HIDE=Date.parse('2026-12-31T23:59:59+05:30'), t=Date.now();
-  if(t<START || t>HIDE || /^\/(registered|live-events)\//.test(location.pathname)) return;
+  var t=Date.now(), KEY='uiq_gd26_results';
+  if(t>Date.parse('2027-01-05T23:59:59+05:30') || /^\/(registered|live-events)\//.test(location.pathname)) return;
+  try{ if(localStorage.getItem(KEY)) return; }catch(e){}
   var hdr=document.querySelector('header.header'); if(!hdr) return;
-  var live=t<END, S='https://papers.unlockiqinstitute.com';
-  var css=".gsb{background:linear-gradient(120deg,#1E1B4B 0%,#4C1188 55%,#7A1FA2 80%,#B45309 100%);color:#fff;position:relative;overflow:hidden;border-bottom:18px solid #FFFBF5}"+
-  ".gsb:before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 2px,transparent 2px);background-size:28px 28px}"+
-  ".gsb-in{position:relative;max-width:1180px;margin:0 auto;padding:22px 20px 18px;display:flex;gap:26px;align-items:center}"+
-  ".gsb-ph{flex:0 0 150px;height:150px;border-radius:50%;overflow:hidden;border:5px solid #FFC233;box-shadow:0 10px 30px rgba(0,0,0,.4)}"+
-  ".gsb-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:grayscale(1) contrast(1.06);display:block}"+
-  ".gsb-m{flex:1;min-width:0}.gsb-k{display:inline-flex;align-items:center;gap:8px;background:#FFC233;color:#1E1B4B;font-weight:800;font-size:.8rem;letter-spacing:.08em;padding:5px 12px;border-radius:99px}"+
-  ".gsb-k.fl{background:#DC2626;color:#fff;border:2px solid #FFD21F;font-size:.95rem;animation:gsbf 1s steps(1,end) infinite}.gsb-k.fl i{background:#FFD21F;animation:none}@keyframes gsbf{50%{background:#FFD21F;color:#7F0D0D}}@media(prefers-reduced-motion:reduce){.gsb-k.fl{animation:none}}"+
-  ".gsb-k i{width:9px;height:9px;border-radius:50%;background:#DC2626;display:inline-block;animation:gsbp 1.2s infinite}@keyframes gsbp{50%{opacity:.25}}"+
-  ".gsb h2{color:#fff;font-size:2.9rem;line-height:1.02;margin:.25em 0 .15em;font-weight:800;letter-spacing:-.02em}.gsb h2 span{color:#FFC233}"+
-  ".gsb-s{font-size:1.02rem;opacity:.95;margin:0}.gsb-s b{color:#FFC233}"+
-  ".gsb-top{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.gsb-top span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:4px 10px;font-size:.85rem;white-space:nowrap}"+
-  ".gsb-c{flex:0 0 auto;width:400px;display:flex;flex-direction:column;gap:10px;align-items:stretch;text-align:center}"+
-  ".gsb-c a.b1{background:#FFC233;color:#1E1B4B;font-weight:800;text-decoration:none;padding:14px 26px;border-radius:999px;font-size:1.08rem;box-shadow:0 8px 20px rgba(0,0,0,.3)}"+
-  ".gsb-c a.b1:hover,.gsb-c a.b2:hover{filter:brightness(1.06)}"+
-  ".gsb-c a.b2{display:block;background:#FF6B35;color:#fff;font-weight:800;text-decoration:none;padding:13px 20px 10px;border-radius:18px;font-size:1.14rem;line-height:1.2;box-shadow:0 8px 22px rgba(255,107,53,.45);border:2px solid #FFC233}"+
-  ".gsb-c a.b2 u{text-decoration:none;background:#FFC233;color:#1E1B4B;padding:0 7px;border-radius:6px}.gsb-c a.b2 small{display:block;font-size:.8rem;font-weight:600;opacity:.95;margin-top:4px}.gsb-r{color:#fff;font-size:.86rem}.gsb-r b{color:#FFC233}.gsb-r a{color:#FFC233;font-weight:700}"+
-  ".gsb-x{position:absolute;top:6px;right:8px;background:none;border:0;color:#fff;opacity:.7;font-size:1.4rem;cursor:pointer;z-index:2}"+
-  "@media(max-width:820px){.gsb-k.fl{font-size:.7rem;letter-spacing:.02em;padding:6px 10px;white-space:nowrap}.gsb-in{flex-wrap:wrap;gap:14px;padding:18px 16px 16px}.gsb-ph{flex-basis:92px;height:92px;border-width:4px}"+
-  ".gsb-m{flex:1 1 calc(100% - 110px)}.gsb h2{font-size:1.85rem}.gsb-s{font-size:.92rem}.gsb-c{flex:1 1 100%;width:auto}.gsb-c a.b2{font-size:1.12rem;padding:13px 16px 10px}.gsb-top span{font-size:.82rem}}";
-  var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
-  var el=document.createElement('section'); el.className='gsb'; el.setAttribute('aria-label','Ganit Diwas live scoreboard');
-  el.innerHTML='<div class="gsb-in"><div class="gsb-ph"><picture><source srcset="/assets/img/web/ramanujan.webp" type="image/webp"><img src="/assets/img/web/ramanujan.jpg" alt="Srinivasa Ramanujan"></picture></div>'+
-    '<div class="gsb-m"><span class="gsb-k'+(live?' fl':'')+'">'+(live?'<i></i> LIVE NOW · TILL 11:59 PM TONIGHT':'GANIT DIWAS 2026 · FINAL RESULTS')+'</span>'+
-    '<h2>'+(live?'Live <span>Scoreboard</span>':'Final <span>Scoreboard</span>')+'</h2>'+
-    '<p class="gsb-s" id="gsb-s">Ganit Diwas 22 Challenge · celebrating Srinivasa Ramanujan\'s birthday</p><div class="gsb-top" id="gsb-top"></div></div>'+
-    '<div class="gsb-c"><a class="b1" href="'+S+'/ganit/live">'+(live?'See the live scoreboard →':'See the final scoreboard →')+'</a>'+
-    (live?'<a class="b2" href="'+S+'/ganit?src=banner">Register <u>FREE</u> for Ganit Diwas Today →<small>New here? Join now &amp; start solving instantly</small></a><div class="gsb-r">📩 Registered? Email in <b>Spam/Promotions</b>? · <a href="'+S+'/ganit/find">Find my challenge link →</a></div>':'<a class="b2" href="/live-events/">Next <u>FREE</u> live events →<small>26 Jan: Inter-School Maths Challenge</small></a><div class="gsb-r">Certificates are emailed to every child who scored 22+</div>')+'</div></div>';
+  var S='https://papers.unlockiqinstitute.com', ans=t>=Date.parse('2026-12-30T00:00:00+05:30');
+  var st=document.createElement('style'); st.textContent=
+  ".grb{position:relative;background:linear-gradient(110deg,#1E1B4B,#4C1188 60%,#6B1C8F);color:#fff;border-bottom:4px solid #FFC233}"+
+  ".grb-in{max-width:1180px;margin:0 auto;padding:16px 44px 16px 20px;display:flex;gap:22px;align-items:center}"+
+  ".grb-ph{flex:0 0 74px;height:74px;border-radius:50%;overflow:hidden;border:3px solid #FFC233}.grb-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:grayscale(1);display:block}"+
+  ".grb-m{flex:1;min-width:0}.grb h2{color:#FFC233;font-size:1.4rem;line-height:1.2;margin:0 0 5px}.grb p{margin:3px 0;font-size:.95rem;line-height:1.45;color:#fff}.grb p a{color:#FFC233;font-weight:700}"+
+  ".grb-c{flex:0 0 330px;display:flex;flex-direction:column;gap:8px}.grb-c b{font-size:.78rem;letter-spacing:.06em;color:#FFC233}"+
+  ".grb-c a{display:block;background:#FFC233;color:#1E1B4B;font-weight:800;text-decoration:none;border-radius:12px;padding:9px 14px;font-size:.93rem;line-height:1.25}.grb-c a.r{background:#C8102E;color:#fff}.grb-c a:hover{filter:brightness(1.07)}.grb-c small{display:block;font-weight:600;font-size:.78rem}"+
+  ".grb-x{position:absolute;top:4px;right:8px;background:none;border:0;color:#fff;font-size:1.5rem;line-height:1;padding:8px;cursor:pointer}"+
+  "@media(max-width:820px){.grb-in{flex-wrap:wrap;gap:12px;padding:14px 16px}.grb-ph{flex-basis:56px;height:56px}.grb-m{flex:1 1 calc(100% - 70px)}.grb h2{font-size:1.15rem;padding-right:28px}.grb p{font-size:.9rem}.grb-c{flex:1 1 100%}}";
+  document.head.appendChild(st);
+  var el=document.createElement('section'); el.className='grb'; el.setAttribute('aria-label','Ganit Diwas results and next events');
+  el.innerHTML='<div class="grb-in"><div class="grb-ph"><picture><source srcset="/assets/img/web/ramanujan.webp" type="image/webp"><img src="/assets/img/web/ramanujan.jpg" alt="Srinivasa Ramanujan"></picture></div>'+
+   '<div class="grb-m"><h2>Ganit Diwas: results are out! 🎉</h2>'+
+   '<p>🏅 <b>Certificates</b> emailed to every child who scored 22 points or more.</p>'+
+   '<p>📝 <b>Free worksheets</b> for every participant. '+(ans?'<a href="'+S+'/ganit/answers">Check the answers</a>':'Answers open on 30 December.')+'</p>'+
+   '<p><a href="'+S+'/ganit/find">Can\'t find your email? Get both here</a> &nbsp;·&nbsp; <a href="'+S+'/ganit/live">Final leaderboard</a></p></div>'+
+   '<div class="grb-c"><b>NEXT FREE LIVE EVENTS</b><a class="r" href="'+S+'/republic/school">26 Jan: Inter-School Maths Challenge →<small>Teachers, register your school</small></a>'+
+   '<a href="'+S+'/events/remind?event=kaprekar-2027">17 Jan: Kaprekar Day, the Magic of 6174 →<small>Remind me</small></a></div></div><button class="grb-x" aria-label="Close">×</button>';
   hdr.parentNode.insertBefore(el, hdr.nextSibling);
-  function load(){
-    fetch(S+'/ganit/stats.json').then(function(r){return r.json()}).then(function(j){
-      if(j.points>0) document.getElementById('gsb-s').innerHTML='<b>'+j.points.toLocaleString('en-IN')+'</b> points · <b>'+j.solved.toLocaleString('en-IN')+'</b> sums solved'+(live?' so far — and counting!':' on Ganit Diwas 2026!');
-      var md=['🥇','🥈','🥉'], top=(j.top||[]).slice(0,3);
-      document.getElementById('gsb-top').innerHTML=top.map(function(x,i){return '<span>'+md[i]+' '+String(x.name).replace(/[<>&]/g,'')+' (C'+x['class']+') · '+x.points+'</span>'}).join('');
-    }).catch(function(){});
-  }
-  load(); if(live) setInterval(load, 60000);
+  el.querySelector('.grb-x').onclick=function(){ el.remove(); try{localStorage.setItem(KEY,'1')}catch(e){} };
 })();
 
 /* "FREE LIVE Events" menu item on every page (flashes red/yellow, once a second). */
