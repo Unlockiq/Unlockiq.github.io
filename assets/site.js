@@ -265,8 +265,8 @@
    '<p>🏅 <b>Certificates</b> emailed to every child who scored 22 points or more.</p>'+
    '<p>📝 <b>Free worksheets</b> for every participant. '+(ans?'<a href="'+S+'/ganit/answers">Check the answers</a>':'Answers open on 30 December.')+'</p>'+
    '<p><a href="'+S+'/ganit/find">Can\'t find your email? Get both here</a> &nbsp;·&nbsp; <a href="'+S+'/ganit/live">Final leaderboard</a></p></div>'+
-   '<div class="grb-c"><b>NEXT FREE LIVE EVENTS</b><a class="r" href="'+S+'/republic/school">26 Jan: Inter-School Maths Challenge →<small>Teachers, register your school</small></a>'+
-   '<a href="'+S+'/events/remind?event=kaprekar-2027">17 Jan: Kaprekar Day, the Magic of 6174 →<small>Remind me</small></a></div></div><button class="grb-x" aria-label="Close">×</button>';
+   '<div class="grb-c"><b>FREE EVENTS: 17 JAN AND 26 JAN</b><a href="'+S+'/republic">Students: register once for both →<small>Kaprekar Day + Inter-School Maths Challenge</small></a>'+
+   '<a class="r" href="'+S+'/republic/school">Teachers: register your school →<small>Get one link for all your students</small></a></div></div><button class="grb-x" aria-label="Close">×</button>';
   hdr.parentNode.insertBefore(el, hdr.nextSibling);
   el.querySelector('.grb-x').onclick=function(){ el.remove(); try{localStorage.setItem(KEY,'1')}catch(e){} };
 })();
