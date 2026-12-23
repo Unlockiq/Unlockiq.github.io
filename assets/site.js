@@ -275,7 +275,7 @@
     '<h2>'+(live?'Live <span>Scoreboard</span>':'Final <span>Scoreboard</span>')+'</h2>'+
     '<p class="gsb-s" id="gsb-s">Ganit Diwas 22 Challenge · celebrating Srinivasa Ramanujan\'s birthday</p><div class="gsb-top" id="gsb-top"></div></div>'+
     '<div class="gsb-c"><a class="b1" href="'+S+'/ganit/live">'+(live?'See the live scoreboard →':'See the final scoreboard →')+'</a>'+
-    (live?'<a class="b2" href="'+S+'/ganit?src=banner">Register <u>FREE</u> for Ganit Diwas Today →<small>New here? Join now &amp; start solving instantly</small></a><div class="gsb-r">📩 Registered? Email in <b>Spam/Promotions</b>? · <a href="'+S+'/ganit/find">Find my challenge link →</a></div>':'<a class="b2" href="/live-events/">Next <u>FREE</u> live events →<small>26 Jan: Republic Day Puzzle Challenge</small></a><div class="gsb-r">Certificates are emailed to every child who scored 22+</div>')+'</div></div>';
+    (live?'<a class="b2" href="'+S+'/ganit?src=banner">Register <u>FREE</u> for Ganit Diwas Today →<small>New here? Join now &amp; start solving instantly</small></a><div class="gsb-r">📩 Registered? Email in <b>Spam/Promotions</b>? · <a href="'+S+'/ganit/find">Find my challenge link →</a></div>':'<a class="b2" href="/live-events/">Next <u>FREE</u> live events →<small>26 Jan: Inter-School Maths Challenge</small></a><div class="gsb-r">Certificates are emailed to every child who scored 22+</div>')+'</div></div>';
   hdr.parentNode.insertBefore(el, hdr.nextSibling);
   function load(){
     fetch(S+'/ganit/stats.json').then(function(r){return r.json()}).then(function(j){
